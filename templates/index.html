@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center py-5">
+
+    <h1 class="fw-bold mb-3">Welcome to <span class="text-primary">Star Social</span> 🌟</h1>
+
+    <p class="lead text-muted mb-5">
+        A friendly community where people connect, share ideas, and belong.
+    </p>
+
+    {% if not user.is_authenticated %}
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-lg px-4">
+                Join Now
+            </a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-lg px-4">
+                Log In
+            </a>
+        </div>
+    {% else %}
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'posts:all' %}" class="btn btn-primary btn-lg px-4">
+                View Posts
+            </a>
+            <a href="{% url 'groups:all' %}" class="btn btn-outline-primary btn-lg px-4">
+                Explore Groups
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+<section class="mt-5 text-center">
+    <h2 class="fw-bold mb-3">What Makes Star Social Different?</h2>
+    <p class="text-muted mb-4">We’re building something simple — a kind, open place for everyone to connect.</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3 mb-4">
+            <div class="p-4 border rounded-4 shadow-sm bg-white">
+                <h4 class="text-primary mb-2">🌍 Communities</h4>
+                <p class="text-muted">Join groups based on your interests and make new friends.</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 border rounded-4 shadow-sm bg-white">
+                <h4 class="text-primary mb-2">💬 Conversations</h4>
+                <p class="text-muted">Share your thoughts freely and discover new perspectives.</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 border rounded-4 shadow-sm bg-white">
+                <h4 class="text-primary mb-2">⭐ Simplicity</h4>
+                <p class="text-muted">No noise, no clutter — just authentic, meaningful connections.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center text-muted mt-5 mb-3 small">
+    Made with ❤ by Ken Muiruri.
+</footer>
+
+{% endblock %}
